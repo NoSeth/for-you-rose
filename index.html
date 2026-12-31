@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
-  <canvas id="stage" aria-hidden="true"></canvas>
+  <canvas id="stage" aria-label="ASCII gül animasyonu"></canvas>
 
   <!-- Minimal floating glass controls -->
   <nav class="hud-top" aria-label="Kontroller">
@@ -39,130 +39,10 @@
     </button>
   </nav>
 
-  <!-- Main centered experience -->
-  <main class="scene">
-    <!-- Interactive 3D Envelope & Letter Stage -->
-    <section id="envelope-wrap" class="envelope-wrap state-sealed" aria-label="Aşk mektubu">
-      <div class="envelope-shadow" aria-hidden="true"></div>
-      <div id="envelope" class="envelope">
-        <!-- Back wall inside envelope -->
-        <div class="env-back"></div>
-
-        <!-- Gilded cream linen letter card sliding upward -->
-        <article id="letter-card" class="letter-card" aria-live="polite">
-          <div class="letter-border-outer">
-            <div class="letter-border-inner">
-              <!-- Delicate gold corner filigree ornaments -->
-              <svg class="filigree tl" viewBox="0 0 36 36" aria-hidden="true">
-                <path d="M2 34V12C2 6.5 6.5 2 12 2h22M6 34V14c0-4.4 3.6-8 8-8h20" fill="none" stroke="currentColor" stroke-width="1" />
-                <circle cx="9.5" cy="9.5" r="1.8" fill="currentColor" />
-              </svg>
-              <svg class="filigree tr" viewBox="0 0 36 36" aria-hidden="true">
-                <path d="M2 34V12C2 6.5 6.5 2 12 2h22M6 34V14c0-4.4 3.6-8 8-8h20" fill="none" stroke="currentColor" stroke-width="1" />
-                <circle cx="9.5" cy="9.5" r="1.8" fill="currentColor" />
-              </svg>
-              <svg class="filigree bl" viewBox="0 0 36 36" aria-hidden="true">
-                <path d="M2 34V12C2 6.5 6.5 2 12 2h22M6 34V14c0-4.4 3.6-8 8-8h20" fill="none" stroke="currentColor" stroke-width="1" />
-                <circle cx="9.5" cy="9.5" r="1.8" fill="currentColor" />
-              </svg>
-              <svg class="filigree br" viewBox="0 0 36 36" aria-hidden="true">
-                <path d="M2 34V12C2 6.5 6.5 2 12 2h22M6 34V14c0-4.4 3.6-8 8-8h20" fill="none" stroke="currentColor" stroke-width="1" />
-                <circle cx="9.5" cy="9.5" r="1.8" fill="currentColor" />
-              </svg>
-
-              <p class="letter-eyebrow">✦ Sana ✦</p>
-              <div class="letter-body">
-                <span id="letter-text"></span><span id="letter-cursor" class="cursor" aria-hidden="true"></span>
-              </div>
-              <div class="letter-divider" aria-hidden="true">
-                <span></span><em>❦</em><span></span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Woven linen front pocket (left, right, bottom triangular folds) -->
-        <div class="env-front" aria-hidden="true">
-          <div class="env-fold fold-left"></div>
-          <div class="env-fold fold-right"></div>
-          <div class="env-fold fold-bottom"></div>
-          <div class="env-foil-seam"></div>
-        </div>
-
-        <!-- Hinged 3D triangular top flap -->
-        <div class="env-flap-hinge" aria-hidden="true">
-          <div class="env-flap">
-            <div class="env-flap-face flap-front"></div>
-            <div class="env-flap-face flap-back"></div>
-          </div>
-        </div>
-
-        <!-- Sculpted 3D Ruby Wax Heart Seal (splits into two halves on tap) -->
-        <button id="wax-seal" class="wax-seal" type="button" aria-label="Mührü kırmak için dokun">
-          <span class="seal-pulse" aria-hidden="true"></span>
-          <svg class="seal-svg seal-left" viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <radialGradient id="waxGradL" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#ff6b7c" />
-                <stop offset="32%" stop-color="#b8162f" />
-                <stop offset="72%" stop-color="#640817" />
-                <stop offset="100%" stop-color="#2e0209" />
-              </radialGradient>
-              <linearGradient id="rimGradL" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(255,215,175,0.65)" />
-                <stop offset="50%" stop-color="rgba(180,30,55,0.25)" />
-                <stop offset="100%" stop-color="rgba(20,0,5,0.8)" />
-              </linearGradient>
-              <clipPath id="crackLeft">
-                <polygon points="0,0 60,0 57,20 63,39 56,58 63,79 58,98 61,120 0,120" />
-              </clipPath>
-            </defs>
-            <g clip-path="url(#crackLeft)">
-              <path d="M60 103 C54 97 16 70 16 40 C16 22 30 12 44 12 C52 12 58 17 60 24 C62 17 68 12 76 12 C90 12 104 22 104 40 C104 70 66 97 60 103 Z"
-                    fill="url(#waxGradL)" stroke="url(#rimGradL)" stroke-width="2.2" />
-              <ellipse cx="40" cy="34" rx="11" ry="6.5" transform="rotate(-28 40 34)" fill="rgba(255,228,232,0.42)" />
-              <circle cx="34" cy="46" r="2.6" fill="rgba(255,240,240,0.48)" />
-            </g>
-          </svg>
-          <svg class="seal-svg seal-right" viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <radialGradient id="waxGradR" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#ff6b7c" />
-                <stop offset="32%" stop-color="#b8162f" />
-                <stop offset="72%" stop-color="#640817" />
-                <stop offset="100%" stop-color="#2e0209" />
-              </radialGradient>
-              <linearGradient id="rimGradR" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(255,215,175,0.5)" />
-                <stop offset="50%" stop-color="rgba(180,30,55,0.2)" />
-                <stop offset="100%" stop-color="rgba(20,0,5,0.85)" />
-              </linearGradient>
-              <clipPath id="crackRight">
-                <polygon points="60,0 120,0 120,120 61,120 58,98 63,79 56,58 63,39 57,20" />
-              </clipPath>
-            </defs>
-            <g clip-path="url(#crackRight)">
-              <path d="M60 103 C54 97 16 70 16 40 C16 22 30 12 44 12 C52 12 58 17 60 24 C62 17 68 12 76 12 C90 12 104 22 104 40 C104 70 66 97 60 103 Z"
-                    fill="url(#waxGradR)" stroke="url(#rimGradR)" stroke-width="2.2" />
-              <ellipse cx="83" cy="36" rx="7" ry="4" transform="rotate(24 83 36)" fill="rgba(255,210,218,0.18)" />
-            </g>
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Living Velvet Rose Stage (revealed by stardust morph) -->
-    <section id="rose-stage" class="rose-stage" aria-hidden="true">
-      <div class="rose-aura" aria-hidden="true"></div>
-      <div id="rose-tilt" class="rose-tilt">
-        <img id="rose-bud-img" class="rose-img rose-bud" src="assets/rose_bud.png" alt="Yakut gül goncası" draggable="false" />
-        <img id="rose-bloom-img" class="rose-img rose-bloom" src="assets/rose_bloom.png" alt="Tam açmış kadife yakut gül" draggable="false" />
-      </div>
-      <p id="rose-caption" class="rose-caption">
-        “Sana tek bir şey verebilseydim,<br />kendini benim gözümden görmeni sağlardım.”
-      </p>
-    </section>
-  </main>
+  <!-- Subtle glowing caption shown after the ASCII rose unfurls -->
+  <p id="rose-caption" class="rose-caption" aria-live="polite">
+    “Sana tek bir şey verebilseydim,<br />kendini benim gözümden görmeni sağlardım.”
+  </p>
 
   <!-- Subtle bottom CTA pill -->
   <div class="hud-bottom">
@@ -171,8 +51,8 @@
     </button>
   </div>
 
-  <!-- Zero-CORS particle data sampled directly from the studio rose artwork -->
-  <script src="assets/rose_particles.js"></script>
+  <!-- Zero-CORS full-ASCII Matrix rose blueprint -->
+  <script src="assets/rose_ascii.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
